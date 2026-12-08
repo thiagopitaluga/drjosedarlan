@@ -17,9 +17,11 @@ A prévia fica em http://127.0.0.1:4173. Na Vercel: build `npm run build`, diret
 ## Editar
 
 - `content.mjs`: identificação, contatos, serviços, orientações e perguntas.
-- `build.mjs`: componentes HTML, metadados e geração.
+- `sections.mjs` e `ui.mjs`: seções e componentes HTML.
+- `build.mjs`: metadados e geração.
 - `styles.css`: composição, responsividade e alternativas de acessibilidade.
-- `app.js`: efeitos discretos ligados à rolagem e CTA móvel.
+- `app.js`: cenas com progresso local, pinagem adaptativa, galeria, controle de movimento e CTA móvel.
+- `DESIGN.md`: composição, animações e verificação da revisão.
 - `ASSETS.md`: origem e tratamento dos retratos.
 
 O build recalcula o hash de segurança dos dados estruturados em `vercel.json`.

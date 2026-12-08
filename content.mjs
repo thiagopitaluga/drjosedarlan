@@ -18,6 +18,14 @@ export const doctor = {
 };
 export const contactUrl = (message = doctor.message) => `https://wa.me/${doctor.phone}?text=${encodeURIComponent(message)}`;
 
+export const pageCopy = {
+  manifesto: 'Antes de olhar os exames, é preciso ouvir a sua história.',
+  purpose: {
+    bridge: 'Conhecer a sua história para cuidar do que importa para você:',
+    lines: ['Com clareza sobre os próximos passos.', 'Com espaço para participar das decisões.', 'Com presença ao longo do cuidado.'],
+  },
+};
+
 export const services = [
   { title: 'Consulta neurológica', text: 'Uma avaliação que reúne sua história de saúde, suas queixas e o exame neurológico para orientar os próximos passos.', tags: 'Avaliação clínica · Acompanhamento' },
   { title: 'Doenças neuromusculares', text: 'Atenção às condições que afetam os nervos, os músculos e a comunicação entre eles, com uma avaliação individualizada.', tags: 'Nervos periféricos · Músculos' },

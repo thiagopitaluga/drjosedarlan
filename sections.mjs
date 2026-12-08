@@ -1,0 +1,44 @@
+import { doctor as d, services, steps, faq, pageCopy } from './content.mjs';
+import { esc, contactLink, portrait, rings, pin, chevron } from './ui.mjs';
+
+export function hero() {
+  return `<section class="scene hero-scene" id="inicio" data-scene="hero" aria-labelledby="hero-title"><div class="stage hero">
+    <div class="hero-arch" data-hero-backdrop aria-hidden="true"></div>${rings('hero-orbit')}
+    <h1 id="hero-title"><span>Dr.</span> José Darlan</h1>
+    <div class="hero-copy"><p class="hero-profession">Neurologista e<br>neurofisiologista clínico.</p><p class="hero-promise">Seu cuidado começa com uma boa conversa.</p><p class="hero-description">Avaliação neurológica para adultos, com atenção à sua história e ao que você sente.</p>${contactLink('Agendar consulta')}<p class="microcopy">Atendimento presencial em Jundiaí</p></div>
+    <div class="hero-portrait" data-hero-portrait>${portrait('suit','','Dr. José Darlan, sorrindo, de terno azul e gravata clara',true)}</div>
+    <i class="glass-orb hero-orb" aria-hidden="true"></i><i class="glass-orb hero-orb-small" aria-hidden="true"></i>
+    <div class="hero-aside"><p>Ciência para<br>compreender.<br><em>Cuidado para<br>acompanhar.</em></p></div>
+    <div class="hero-note glass"><span>Uma escuta atenta.<br>Um olhar para você.</span><a class="scroll-cue" href="#cuidado" aria-label="Conhecer o cuidado neurológico"><i></i></a></div>
+    <div class="hero-foot"><span>${esc(d.crm)}</span><a href="#sobre">Conheça o médico</a><span>${esc(d.rqe)}</span></div>
+  </div></section>`;
+}
+export function manifesto() {
+  const words=pageCopy.manifesto.split(/\s+/).map(w=>`<span class="manifesto-word">${esc(w)}</span>`).join(' ');
+  return `<section class="manifesto section-pad" id="cuidado" aria-labelledby="manifesto-title"><div class="manifesto-head"><p>Cuidar começa por compreender.</p><span>Escuta. Ciência. Presença.</span></div><h2 id="manifesto-title"><span class="sr-only">${esc(pageCopy.manifesto)}</span><span aria-hidden="true">${words}</span></h2><div class="manifesto-bottom"><span class="fine-orbit" aria-hidden="true"></span><p>Uma queixa não conta tudo sobre uma pessoa. A consulta é o espaço para reunir o que você sente, o seu histórico e a avaliação clínica.</p></div><i class="glass-orb manifesto-orb" aria-hidden="true"></i></section>`;
+}
+export function serviceGallery() {
+  return `<section class="services section-pad" aria-labelledby="services-title"><div class="section-intro"><h2 id="services-title">O sistema nervoso vai<br><em>além do cérebro.</em></h2><p>Um olhar dedicado à neurologia, com atuação em doenças neuromusculares e do sistema nervoso periférico.</p></div><div class="service-gallery" id="atendimentos" role="region" aria-label="Áreas de atendimento" tabindex="0">${services.map((s,i)=>`<article class="service service-${i}"><div class="service-media" aria-hidden="true">${rings('service-rings')}${portrait(i===1?'coat':'suit')}</div><div class="service-copy glass"><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p><span class="service-tags">${esc(s.tags)}</span>${contactLink('Consultar atendimento','text-contact','Olá! Gostaria de informações sobre '+s.title.toLowerCase()+' com o Dr. José Darlan em Jundiaí.')}</div></article>`).join('')}</div><div class="service-bottom"><p>Tem dúvidas sobre qual atendimento procurar?<br>A equipe pode orientar o seu agendamento.</p><div class="gallery-controls"><button type="button" data-gallery-prev aria-label="Atendimento anterior" aria-controls="atendimentos" disabled>${chevron('left')}</button><span class="gallery-status" aria-live="polite">1 de ${services.length}</span><button type="button" data-gallery-next aria-label="Próximo atendimento" aria-controls="atendimentos">${chevron('right')}</button></div></div></section>`;
+}
+export function pillars() {
+  return `<section class="scene pillars-scene" id="consulta" data-scene="pillars" aria-labelledby="method-title"><div class="stage pillar-stage"><div class="pillar-intro"><h2 id="method-title">Uma consulta.<br><em>A sua história inteira.</em></h2><p>Do primeiro contato às orientações, entenda como se preparar para o seu atendimento.</p></div><div class="pillar-portrait" data-pillar-portrait>${portrait('suit')}</div><div class="pillar-deck"><ol class="pillar-cards">${steps.map((s,i)=>`<li class="pillar-card glass" data-pillar-card style="--card-order:${i}"><div class="pillar-text"><span class="step-index">Etapa ${i+1}</span><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div></li>`).join('')}</ol><div class="pillar-controls" aria-label="Etapas da consulta">${steps.map((s,i)=>`<button type="button" data-phase="${i}" aria-label="Etapa ${i+1}: ${esc(s.title)}" aria-pressed="${i===0}"><span></span></button>`).join('')}</div></div></div></section>`;
+}
+export function journey() {
+  return `<section class="scene journey-scene" id="sobre" data-scene="journey" aria-labelledby="about-title"><div class="stage journey-stage">${rings('journey-rings')}<div class="journey-lens" data-journey-lens><div class="journey-portrait">${portrait('coat','','Dr. José Darlan de jaleco branco, com as mãos juntas')}</div></div><div class="journey-copy glass"><h2 id="about-title">Prazer,<br>sou José Darlan.</h2><p class="lead">Neurologista e neurofisiologista clínico, com atuação em doenças neuromusculares e do sistema nervoso periférico.</p><p>Avaliar cada pessoa exige reunir conhecimento médico, atenção aos detalhes e uma conversa que faça sentido para quem está do outro lado.</p>${contactLink('Agendar com o Dr. Darlan','text-contact')}</div></div></section><div class="formation section-pad"><details class="credentials-disclosure"><summary>Formação e registro profissional<span class="plus" aria-hidden="true"></span></summary><dl class="credentials"><div><dt>Neurologia</dt><dd>Academia Brasileira de Neurologia</dd></div><div><dt>Neurofisiologia clínica</dt><dd>Formação pela Unicamp</dd></div><div><dt>Registro profissional</dt><dd>${esc(d.crm)}<br>RQE 55704 · RQE 557041</dd></div></dl></details></div>`;
+}
+export function wordBands() {
+  const rows=[['Escutar para compreender.','Cuidar para acompanhar.'],['Neurologia.','Ciência.','Presença.']];
+  return `<div class="ribbons" aria-hidden="true">${rows.map((row,i)=>`<p class="ribbon ribbon-${i}">${Array.from({length:4},()=>row.map((t,j)=>`<span${j%2?' class="italic"':''}>${t}<i></i></span>`).join('')).join('')}</p>`).join('')}</div>`;
+}
+export function purpose() {
+  return `<section class="scene purpose-scene" id="proposito" data-scene="purpose" aria-labelledby="purpose-title"><div class="stage purpose-stage">${rings('purpose-orbit')}<div class="purpose-intro"><h2 id="purpose-title">Meu propósito</h2><p>${esc(pageCopy.purpose.bridge)}</p></div><div class="purpose-list"><div class="purpose-plate glass" aria-hidden="true" data-purpose-plate></div><ul>${pageCopy.purpose.lines.map(line=>`<li class="purpose-row" data-purpose-line><span>${esc(line)}</span></li>`).join('')}</ul></div></div></section>`;
+}
+export function questions() {
+  return `<section class="faq section-pad" aria-labelledby="faq-title"><div class="faq-intro"><h2 id="faq-title">Antes da<br><em>sua consulta.</em></h2><p>Informações para chegar com mais tranquilidade.</p></div><div class="faq-list">${faq.map((f,i)=>`<details${i===0?' open':''}><summary>${esc(f.question)}<span class="plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>${esc(f.answer)}</p></div></details>`).join('')}</div></section>`;
+}
+export function welcome() {
+  return `<section class="welcome section-pad" id="agendar" aria-labelledby="contact-title"><div class="welcome-copy"><h2 id="contact-title">O próximo passo<br>pode ser <em>uma conversa.</em></h2><p>Fale com a equipe, esclareça suas dúvidas e encontre um horário para cuidar de você.</p>${contactLink('Agendar pelo WhatsApp')}<p class="microcopy">A recepção confirma as informações e a disponibilidade.</p></div><div class="welcome-photo"><div class="welcome-arch" aria-hidden="true"></div><div class="welcome-cutout">${portrait('suit')}</div><div class="signature glass"><span>José Darlan</span><small>NEUROLOGISTA · ${esc(d.crm)}</small></div></div></section>`;
+}
+export function location() {
+  return `<section class="location section-pad" id="contato" aria-labelledby="location-title"><div><div class="location-title">${pin}<h2 id="location-title">Esperamos você em Jundiaí.</h2></div><address>${esc(d.address)}<br>${esc(d.neighborhood)} · CEP ${esc(d.postalCode)}</address><a class="underlined" href="${esc(d.maps)}" target="_blank" rel="noopener noreferrer">Ver localização no mapa</a></div><div class="contact-hours"><p>${esc(d.hours)}</p><a href="tel:+${d.phone}">${esc(d.phoneLabel)}</a><a class="underlined" href="${esc(d.instagram)}" target="_blank" rel="noopener noreferrer">@omeuneurologista</a></div></section>`;
+}

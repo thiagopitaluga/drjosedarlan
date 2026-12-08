@@ -6,7 +6,9 @@
   "scripts": {
     "build": "node build.mjs",
     "dev": "node server.mjs",
-    "check": "node --check build.mjs && node --check content.mjs && node --check app.js && node --check server.mjs"
+    "check": "node --check build.mjs && node --check content.mjs && node --check sections.mjs && node --check ui.mjs && node --check app.js && node --check server.mjs"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  }
 }
