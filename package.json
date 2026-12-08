@@ -1,0 +1,12 @@
+{
+  "name": "drjosedarlan",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node server.mjs",
+    "check": "node --check build.mjs && node --check content.mjs && node --check app.js && node --check server.mjs"
+  },
+  "engines": { "node": ">=20" }
+}
